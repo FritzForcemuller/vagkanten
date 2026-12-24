@@ -65,6 +65,9 @@ npm run smoke        # live-smoke mot Wikipedia, Wikidata och OSM
 Vill du köra med syntetiska demokällor i stället för nätverk:
 `VAGKANTEN_SOURCES=demo npm start`.
 
+Publicerad på Render: **https://vagkanten-51c7.onrender.com** (gratisnivå, Frankfurt,
+automatisk deploy vid push till `main`).
+
 Publicering: se [`docs/deploy.md`](docs/deploy.md). Kort version: GitHub Pages
 klarar bara statiska filer och kan inte köra vår Node-server. Lägg koden på
 GitHub och koppla repot till t.ex. Render (gratisnivå) med `HOST=0.0.0.0`,
