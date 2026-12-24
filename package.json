@@ -1,0 +1,22 @@
+{
+  "name": "vagkanten",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vägkanten – Var är jag? Webbapp (PWA) för bilburna roadtrips i Sverige och på Åland.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test tests/",
+    "test:e2e": "node test-e2e/run.mjs",
+    "test:all": "npm test && npm run test:e2e",
+    "icons": "node scripts/generate-icons.mjs",
+    "smoke": "node scripts/smoke-live.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "playwright-core": "^1.49.1"
+  }
+}

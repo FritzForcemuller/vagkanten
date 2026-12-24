@@ -1,0 +1,21 @@
+# Render Blueprint för Vägkanten (första versionen).
+# Används genom Render Dashboard → New → Blueprint → välj GitHub-repot.
+# Fyll i VAGKANTEN_USER_AGENT när Render frågar (den sparas inte i repot).
+services:
+  - type: web
+    name: vagkanten
+    runtime: node
+    region: frankfurt
+    plan: free
+    branch: main
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_VERSION
+        value: "22"
+      - key: VAGKANTEN_USER_AGENT
+        sync: false

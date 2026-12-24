@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vägkanten – Var är jag?</title>
+  <meta name="description" content="Vägkanten ger dig ett kort platskort när du är på väg: var du är, kort historia och platsen i dag. Sverige och Åland. Inga konton.">
+  <meta name="theme-color" content="#000080">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-window" viewBox="0 0 16 16">
+      <path fill-rule="evenodd" d="M1 2h14v12H1V2zm1 4h12v7H2V6z"/>
+      <rect x="7" y="7" width="2" height="1"/>
+      <rect x="6" y="8" width="1" height="1"/>
+      <rect x="9" y="8" width="1" height="2"/>
+      <rect x="8" y="10" width="1" height="1"/>
+      <rect x="7" y="12" width="2" height="1"/>
+    </symbol>
+    <symbol id="i-church" viewBox="0 0 16 16">
+      <rect x="7" y="1" width="2" height="1"/>
+      <rect x="6" y="2" width="4" height="1"/>
+      <rect x="7" y="3" width="2" height="2"/>
+      <rect x="6" y="5" width="4" height="4"/>
+      <rect x="3" y="8" width="10" height="6"/>
+      <rect x="2" y="13" width="12" height="1"/>
+    </symbol>
+    <symbol id="i-castle" viewBox="0 0 16 16">
+      <rect x="7" y="1" width="1" height="4"/>
+      <rect x="8" y="1" width="3" height="2"/>
+      <rect x="2" y="6" width="3" height="8"/>
+      <rect x="2" y="5" width="1" height="1"/>
+      <rect x="4" y="5" width="1" height="1"/>
+      <rect x="11" y="6" width="3" height="8"/>
+      <rect x="11" y="5" width="1" height="1"/>
+      <rect x="13" y="5" width="1" height="1"/>
+      <rect x="6" y="8" width="4" height="6"/>
+      <rect x="2" y="13" width="12" height="1"/>
+    </symbol>
+    <symbol id="i-nature" viewBox="0 0 16 16">
+      <rect x="3" y="2" width="1" height="1"/>
+      <rect x="2" y="3" width="3" height="1"/>
+      <rect x="1" y="4" width="5" height="2"/>
+      <rect x="2" y="6" width="3" height="1"/>
+      <rect x="3" y="7" width="1" height="5"/>
+      <rect x="10" y="5" width="1" height="1"/>
+      <rect x="9" y="6" width="3" height="1"/>
+      <rect x="8" y="7" width="5" height="2"/>
+      <rect x="9" y="9" width="3" height="1"/>
+      <rect x="10" y="10" width="1" height="3"/>
+      <rect x="1" y="13" width="14" height="1"/>
+    </symbol>
+    <symbol id="i-water" viewBox="0 0 16 16">
+      <rect x="2" y="4" width="5" height="1"/>
+      <rect x="9" y="4" width="5" height="1"/>
+      <rect x="4" y="6" width="5" height="1"/>
+      <rect x="11" y="6" width="3" height="1"/>
+      <rect x="2" y="8" width="5" height="1"/>
+      <rect x="9" y="8" width="5" height="1"/>
+      <rect x="4" y="10" width="5" height="1"/>
+      <rect x="11" y="10" width="3" height="1"/>
+      <rect x="2" y="12" width="5" height="1"/>
+      <rect x="9" y="12" width="5" height="1"/>
+    </symbol>
+    <symbol id="i-rune" viewBox="0 0 16 16">
+      <rect x="6" y="2" width="4" height="2"/>
+      <rect x="5" y="4" width="6" height="9"/>
+      <rect x="4" y="13" width="8" height="1"/>
+      <rect x="7" y="6" width="2" height="1"/>
+      <rect x="7" y="8" width="1" height="3"/>
+    </symbol>
+    <symbol id="i-museum" viewBox="0 0 16 16">
+      <rect x="7" y="1" width="2" height="1"/>
+      <rect x="5" y="2" width="6" height="1"/>
+      <rect x="3" y="3" width="10" height="1"/>
+      <rect x="2" y="4" width="12" height="2"/>
+      <rect x="3" y="6" width="2" height="6"/>
+      <rect x="6" y="6" width="1" height="6"/>
+      <rect x="9" y="6" width="1" height="6"/>
+      <rect x="11" y="6" width="2" height="6"/>
+      <rect x="2" y="12" width="12" height="1"/>
+      <rect x="1" y="13" width="14" height="1"/>
+    </symbol>
+    <symbol id="i-place" viewBox="0 0 16 16">
+      <rect x="6" y="1" width="4" height="1"/>
+      <rect x="5" y="2" width="6" height="6"/>
+      <rect x="6" y="8" width="4" height="2"/>
+      <rect x="7" y="10" width="2" height="2"/>
+      <rect x="7" y="12" width="2" height="2"/>
+    </symbol>
+    <symbol id="i-station" viewBox="0 0 16 16">
+      <rect x="4" y="1" width="8" height="1"/>
+      <rect x="3" y="2" width="10" height="9"/>
+      <rect x="2" y="4" width="1" height="3"/>
+      <rect x="13" y="4" width="1" height="3"/>
+      <rect x="4" y="11" width="2" height="2"/>
+      <rect x="10" y="11" width="2" height="2"/>
+      <rect x="2" y="13" width="3" height="1"/>
+      <rect x="11" y="13" width="3" height="1"/>
+    </symbol>
+    <symbol id="i-square" viewBox="0 0 16 16">
+      <rect x="3" y="2" width="1" height="12"/>
+      <rect x="4" y="3" width="8" height="4"/>
+      <rect x="2" y="13" width="12" height="1"/>
+    </symbol>
+    <symbol id="i-school" viewBox="0 0 16 16">
+      <rect x="12" y="1" width="1" height="7"/>
+      <rect x="13" y="1" width="2" height="2"/>
+      <rect x="5" y="4" width="6" height="2"/>
+      <rect x="3" y="6" width="10" height="7"/>
+      <rect x="4" y="8" width="2" height="2"/>
+      <rect x="10" y="8" width="2" height="2"/>
+      <rect x="2" y="13" width="12" height="1"/>
+    </symbol>
+    <symbol id="i-sport" viewBox="0 0 16 16">
+      <rect x="6" y="2" width="4" height="1"/>
+      <rect x="4" y="3" width="2" height="1"/>
+      <rect x="10" y="3" width="2" height="1"/>
+      <rect x="3" y="4" width="1" height="2"/>
+      <rect x="12" y="4" width="1" height="2"/>
+      <rect x="2" y="6" width="1" height="4"/>
+      <rect x="13" y="6" width="1" height="4"/>
+      <rect x="3" y="10" width="1" height="2"/>
+      <rect x="12" y="10" width="1" height="2"/>
+      <rect x="4" y="12" width="2" height="1"/>
+      <rect x="10" y="12" width="2" height="1"/>
+      <rect x="6" y="13" width="4" height="1"/>
+    </symbol>
+    <symbol id="i-building" viewBox="0 0 16 16">
+      <rect x="7" y="2" width="2" height="1"/>
+      <rect x="6" y="3" width="4" height="1"/>
+      <rect x="5" y="4" width="6" height="1"/>
+      <rect x="4" y="5" width="8" height="2"/>
+      <rect x="3" y="7" width="10" height="6"/>
+      <rect x="2" y="13" width="12" height="1"/>
+    </symbol>
+    <symbol id="i-road" viewBox="0 0 16 16">
+      <rect x="7" y="1" width="2" height="3"/>
+      <rect x="7" y="5" width="2" height="2"/>
+      <rect x="7" y="8" width="2" height="2"/>
+      <rect x="7" y="11" width="2" height="2"/>
+      <rect x="5" y="13" width="6" height="1"/>
+    </symbol>
+    <symbol id="i-area" viewBox="0 0 16 16">
+      <path fill-rule="evenodd" d="M1 3h14v10H1V3zm1 1v8h12V4H2zm2 0h1v8H4V4zm3 0h1v8H7V4zm3 0h1v8h-1V4zm3 0h1v8h-1V4z"/>
+    </symbol>
+    <symbol id="i-sound" viewBox="0 0 16 16">
+      <rect x="2" y="6" width="2" height="4"/>
+      <rect x="4" y="5" width="2" height="6"/>
+      <rect x="6" y="4" width="2" height="8"/>
+      <rect x="8" y="6" width="1" height="1"/>
+      <rect x="8" y="9" width="1" height="1"/>
+      <rect x="10" y="5" width="1" height="1"/>
+      <rect x="11" y="7" width="1" height="2"/>
+      <rect x="10" y="10" width="1" height="1"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 16 16">
+      <rect x="7" y="1" width="2" height="3"/>
+      <rect x="6" y="4" width="4" height="1"/>
+      <rect x="2" y="5" width="12" height="1"/>
+      <rect x="4" y="6" width="8" height="2"/>
+      <rect x="5" y="8" width="2" height="3"/>
+      <rect x="9" y="8" width="2" height="3"/>
+      <rect x="3" y="10" width="2" height="2"/>
+      <rect x="11" y="10" width="2" height="2"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 16 16">
+      <rect x="3" y="7" width="2" height="7"/>
+      <rect x="11" y="7" width="2" height="7"/>
+      <rect x="5" y="12" width="6" height="2"/>
+      <rect x="7" y="3" width="2" height="8"/>
+      <rect x="5" y="4" width="2" height="2"/>
+      <rect x="9" y="4" width="2" height="2"/>
+      <rect x="7" y="2" width="2" height="1"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="masthead" role="banner">
+      <span class="masthead-brand">
+        <svg class="pixel-icon masthead-logo" aria-hidden="true" focusable="false"><use href="#i-window"></use></svg>
+        Vägkanten
+      </span>
+      <span class="masthead-tag">Sverige · Åland</span>
+    </header>
+    <div id="demo-banner" class="demo-banner" role="note" hidden>DEMOLÄGE: exempeldata används i stället för skarpa källor</div>
+
+    <main id="main" tabindex="-1">
+      <section id="view-start" class="view" aria-labelledby="start-heading" hidden>
+        <div class="window">
+          <div class="title-bar">
+            <svg class="pixel-icon" aria-hidden="true" focusable="false"><use href="#i-window"></use></svg>
+            <h1 id="start-heading" tabindex="-1">Vägkanten</h1>
+          </div>
+          <div class="window-body start-body">
+            <p class="lead">Ett tryck. Ett kort svar om platsen du är på.</p>
+            <button type="button" id="btn-ask" class="btn btn-huge btn-primary">VAR ÄR JAG?</button>
+            <p class="fineprint">Platsen används bara medan sidan är öppen. Inga konton, ingen inloggning – allt sparas i din webbläsare.</p>
+            <p id="start-note" class="notice" role="status" hidden></p>
+            <p id="start-last" class="start-last" hidden></p>
+            <nav class="link-nav" aria-label="Fler sidor">
+              <button type="button" class="link-button" data-action="open-saved">Sparade</button>
+              <span class="nav-dot" aria-hidden="true">·</span>
+              <button type="button" class="link-button" data-action="open-history">Historik</button>
+              <span class="nav-dot" aria-hidden="true">·</span>
+              <button type="button" class="link-button" data-action="open-settings">Inställningar</button>
+              <span class="nav-dot" aria-hidden="true">·</span>
+              <button type="button" class="link-button" data-action="open-about">Om innehållet</button>
+            </nav>
+            <p class="hit-counter" id="saved-counter"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-permission" class="view" aria-labelledby="permission-heading" hidden>
+        <p class="topbar"><button type="button" class="link-button" data-action="back-to-start">‹ Tillbaka</button></p>
+        <div class="window">
+          <div class="title-bar">
+            <svg class="pixel-icon" aria-hidden="true" focusable="false"><use href="#i-place"></use></svg>
+            <h1 id="permission-heading" tabindex="-1">Platsåtkomst</h1>
+          </div>
+          <div class="window-body">
+            <p>Vi behöver din plats för att kunna svara på ”Var är jag?”.</p>
+            <ul class="plain-list">
+              <li>Platsen används bara medan sidan är öppen.</li>
+              <li>Vi säljer eller delar inte din plats.</li>
+              <li>Din historik stannar i din webbläsare.</li>
+            </ul>
+            <p class="fineprint">Nästa steg är webbläsarens egen fråga om plats. Du kan säga nej och ändå komma tillbaka.</p>
+            <div class="actions">
+              <button type="button" id="btn-allow" class="btn btn-primary">TILLÅT PLATS</button>
+              <button type="button" class="btn" data-action="permission-decline">INTE NU</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-loading" class="view" aria-labelledby="loading-heading" hidden>
+        <div class="window">
+          <div class="title-bar">
+            <svg class="pixel-icon" aria-hidden="true" focusable="false"><use href="#i-window"></use></svg>
+            <h1 id="loading-heading" tabindex="-1">Vägkanten</h1>
+          </div>
+          <div class="window-body">
+            <p id="loading-text" role="status">Söker efter platsen…</p>
+            <div class="progress" aria-hidden="true"><div class="progress-bar"></div></div>
+            <p class="fineprint">Det kan ta några sekunder. Vi frågar bara efter det som behövs.</p>
+            <div class="actions">
+              <button type="button" id="btn-cancel-loading" class="btn">AVBRYT</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-card" class="view" aria-label="Platskort" hidden>
+        <p class="topbar"><button type="button" class="link-button" data-action="back-to-start">‹ Tillbaka</button></p>
+        <div id="card-host"></div>
+        <p class="bottom-nav"><button type="button" class="link-button" data-action="back-to-start">‹ Tillbaka till start</button></p>
+      </section>
+
+      <section id="view-message" class="view" aria-labelledby="message-heading" hidden>
+        <p class="topbar"><button type="button" class="link-button" data-action="back-to-start">‹ Tillbaka</button></p>
+        <div class="window">
+          <div class="title-bar">
+            <svg class="pixel-icon" aria-hidden="true" focusable="false"><use href="#i-window"></use></svg>
+            <h1 id="message-heading" tabindex="-1">Besked</h1>
+          </div>
+          <div class="window-body">
+            <p id="message-text"></p>
+            <div class="actions" id="message-actions"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-saved" class="view" aria-labelledby="saved-heading" hidden>
+        <p class="topbar"><button type="button" class="link-button" data-action="back-to-start">‹ Tillbaka</button></p>
+        <div class="window">
+          <div class="title-bar">
+            <svg class="pixel-icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>
+            <h1 id="saved-heading" tabindex="-1">Sparade platser</h1>
+          </div>
+          <div class="window-body">
+            <p id="saved-empty" class="muted" hidden>Inga sparade platser ännu.</p>
+            <ul id="saved-list" class="place-list"></ul>
+            <p class="hit-counter" id="saved-count"></p>
+            <p class="fineprint">Allt ligger i den här webbläsaren. Inga konton.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-history" class="view" aria-labelledby="history-heading-view" hidden>
+        <p class="topbar"><button type="button" class="link-button" data-action="back-to-start">‹ Tillbaka</button></p>
+        <div class="window">
+          <div class="title-bar">
+            <svg class="pixel-icon" aria-hidden="true" focusable="false"><use href="#i-road"></use></svg>
+            <h1 id="history-heading-view" tabindex="-1">Historik</h1>
+          </div>
+          <div class="window-body">
+            <p class="fineprint">Historik sparas bara här i webbläsaren i 30 dagar. Du kan stänga av den under Inställningar.</p>
+            <p id="history-empty" class="muted" hidden>Ingen historik ännu.</p>
+            <ol id="history-list" class="place-list"></ol>
+            <div class="actions">
+              <button type="button" id="btn-clear-history" class="btn btn-danger">RADERA HISTORIKEN</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view" aria-labelledby="settings-heading" hidden>
+        <p class="topbar"><button type="button" class="link-button" data-action="back-to-start">‹ Tillbaka</button></p>
+        <div class="window">
+          <div class="title-bar">
+            <svg class="pixel-icon" aria-hidden="true" focusable="false"><use href="#i-window"></use></svg>
+            <h1 id="settings-heading" tabindex="-1">Inställningar</h1>
+          </div>
+          <div class="window-body">
+            <h2 class="section-heading">Plats</h2>
+            <p id="permission-status" class="fineprint">Platsen används bara när sidan är öppen.</p>
+            <p class="fineprint">Behörigheten styrs i webbläsarens inställningar för den här sidan.</p>
+            <hr class="rule">
+
+            <h2 class="section-heading">Historik</h2>
+            <p><button type="button" id="btn-toggle-history" class="btn" aria-pressed="true">HISTORIK: PÅ</button></p>
+            <p class="fineprint">Sparar besökta platser i 30 dagar i den här webbläsaren. Inget skickas till någon server.</p>
+            <hr class="rule">
+
+            <h2 class="section-heading">Uppläsning</h2>
+            <p id="tts-status" class="fineprint"></p>
+            <p><button type="button" id="btn-test-speech" class="btn" hidden>TESTA RÖSTEN</button></p>
+            <hr class="rule">
+
+            <h2 class="section-heading">Körläge</h2>
+            <p class="fineprint">Körläge aktiveras automatiskt när hastigheten är över 20 km/h (om webbläsaren delar med sig av hastigheten). Du kan också slå på det manuellt på ett platskort.</p>
+            <hr class="rule">
+
+            <h2 class="section-heading">Hemskärmen</h2>
+            <p id="install-text" class="fineprint">Du kan lägga till Vägkanten på hemskärmen – det är valfritt och kräver ingen appbutik.</p>
+            <p><button type="button" id="btn-install" class="btn" hidden>LÄGG TILL PÅ HEMSKÄRMEN</button></p>
+            <details id="install-help">
+              <summary>Lägg till på hemskärmen – så gör du</summary>
+              <p class="fineprint">iPhone/Safari: tryck på Dela-ikonen och välj ”Lägg till på hemskärmen”. Android/Chrome: öppna menyn och välj ”Lägg till på hemskärmen” eller ”Installera app”. I vissa webbläsare finns funktionen i menyn under sidan.</p>
+            </details>
+            <hr class="rule">
+
+            <h2 class="section-heading">Om innehållet</h2>
+            <p><button type="button" class="link-button" data-action="open-about">Om innehållet, källor och licenser</button></p>
+            <hr class="rule">
+
+            <h2 class="section-heading">Radera allt</h2>
+            <p class="fineprint">Tar bort sparade platser, historik och cachade kort från den här webbläsaren.</p>
+            <p><button type="button" id="btn-delete-all" class="btn btn-danger">RADERA ALL DATA</button></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-about" class="view" aria-labelledby="about-heading" hidden>
+        <p class="topbar"><button type="button" class="link-button" data-action="back-to-start">‹ Tillbaka</button></p>
+        <div class="window">
+          <div class="title-bar">
+            <svg class="pixel-icon" aria-hidden="true" focusable="false"><use href="#i-museum"></use></svg>
+            <h1 id="about-heading" tabindex="-1">Om innehållet</h1>
+          </div>
+          <div class="window-body">
+            <p>Vägkanten ger ett kort svar om platsen du är på: var du är, kort historia och platsen i dag.</p>
+
+            <h2 class="section-heading">Hur texterna tas fram</h2>
+            <p>Historiken är ett utdrag ur den svenskspråkiga Wikipedias artikel om platsen. Nutidsraderna bygger på strukturerade uppgifter från Wikidata, till exempel vad platsen är för typ av plats och folkmängd. Inga texter är genererade av AI i den här versionen.</p>
+            <p>Källor och datum visas på varje kort. Saknas en uppgift står det att den saknas – hellre än en gissning.</p>
+
+            <h2 class="section-heading">Källor och licenser</h2>
+            <ul class="source-list">
+              <li><a href="https://sv.wikipedia.org/" target="_blank" rel="noopener noreferrer">Wikipedia</a> – texten är licensierad under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Artikelförfattarna anges via länken till artikeln på varje kort.</li>
+              <li><a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Wikidata</a> – data är licensierad under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</li>
+              <li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> – platsdata © OpenStreetMap contributors, licensierad under <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>.</li>
+            </ul>
+
+            <h2 class="section-heading">Vad som inte visas i den här versionen</h2>
+            <p>Ingen väderdata, inga öppettider, inga nyheter och ingen karta. Det kommer i senare versioner.</p>
+
+            <h2 class="section-heading">Integritet</h2>
+            <p>Inga konton, ingen inloggning. Din position skickas bara till den här tjänsten när du trycker på ”Var är jag?” för att slå upp platsen. Sparade platser, historik och cachade kort ligger i din webbläsare och kan raderas under Inställningar.</p>
+
+            <h2 class="section-heading">Version</h2>
+            <p>Vägkanten 0.1 – första versionen. Sverige och Åland.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p id="footer-line">Vägkanten 0.1 · Inga konton · allt sparas i din webbläsare</p>
+    </footer>
+  </div>
+
+  <dialog id="confirm-dialog" class="dialog-window" aria-labelledby="confirm-heading">
+    <div class="window">
+      <div class="title-bar">
+        <h2 id="confirm-heading" tabindex="-1">Bekräfta</h2>
+      </div>
+      <div class="window-body">
+        <p id="confirm-text"></p>
+        <div class="actions">
+          <button type="button" id="confirm-cancel" class="btn">AVBRYT</button>
+          <button type="button" id="confirm-ok" class="btn btn-danger">JA, TA BORT</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="share-dialog" class="dialog-window" aria-labelledby="share-heading">
+    <div class="window">
+      <div class="title-bar">
+        <h2 id="share-heading" tabindex="-1">Dela kortet</h2>
+      </div>
+      <div class="window-body">
+        <p class="fineprint">Bilden innehåller källhänvisning så att licensen följer med.</p>
+        <img id="share-preview" alt="" hidden>
+        <label for="share-text" class="visually-hidden">Delningstext</label>
+        <textarea id="share-text" readonly rows="6"></textarea>
+        <div class="actions">
+          <button type="button" id="share-download" class="btn btn-primary">LADDA NER BILD</button>
+          <button type="button" id="share-copy" class="btn">KOPIERA TEXT</button>
+          <button type="button" id="share-close" class="btn">STÄNG</button>
+        </div>
+        <p id="share-status" class="fineprint" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="live" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <p class="noscript-note">Vägkanten behöver JavaScript för att kunna hämta din plats och visa ett platskort. Slå på JavaScript och ladda sidan igen.</p>
+  </noscript>
+</body>
+</html>
